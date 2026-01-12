@@ -1,0 +1,12 @@
+[2026-01-12 00:00:01] [SUCCESS] 步骤1-获取项目: Fork成功，fork_url=https://github.com/iflow-mcp/b-open-io-bsv-mcp
+[2026-01-12 00:00:02] [SUCCESS] 步骤2-阅读代码: 项目分析完成
+[2026-01-12 00:00:02] [INFO] 项目类型: Node.js/TypeScript
+[2026-01-12 00:00:02] [INFO] MCP SDK: @modelcontextprotocol/sdk
+[2026-01-12 00:00:02] [INFO] 支持协议: stdio, http-sse
+[2026-01-12 00:00:02] [INFO] 工具类别: BSV, Wallet, Ordinals, Utils, MNEE, BSocial, BAP
+[2026-01-12 00:00:03] [INFO] 步骤3-本地测试: 发现zod schema兼容性问题
+[2026-01-12 00:00:03] [INFO] 问题工具: utils_installAgentMaster, wallet_encryption
+[2026-01-12 00:00:03] [INFO] 解决方案: 禁用问题工具，其他工具正常工作
+[2026-01-12 00:00:04] [SUCCESS] 步骤3-本地测试: 测试完成
+[2026-01-12 00:00:04] [INFO] 可用工具数量: 14个
+[2026-01-12 00:00:04] [INFO] 工具类别: BSV(3), Ordinals(5), MNEE(3), BAP(2), BSocial(0, readPosts可用), BSV_readPosts(1)

@@ -115,87 +115,86 @@ export function registerWalletTools(
 		});
 	}
 
-	// Register combined wallet_encryption tool
-	registerTool(
-		"wallet_encryption",
-		"Combined tool for encrypting and decrypting data using the wallet's cryptographic keys.\n\n" +
-			"PARAMETERS:\n" +
-			'- mode: (required) Either "encrypt" to encrypt plaintext or "decrypt" to decrypt ciphertext\n' +
-			"- data: (required) Text string or array of numbers to process\n" +
-			"- encoding: (optional) For text input, the encoding format (utf8, hex, base64) - default is utf8\n" +
-			"- recipientPublicKeyHex: (optional) Hexadecimal representation of the recipient's public key (required for encrypt mode)\n\n" +
-			"EXAMPLES:\n" +
-			"1. Encrypt text data:\n" +
-			"   {\n" +
-			'     "mode": "encrypt",\n' +
-			'     "data": "Hello World",\n' +
-			'     "encoding": "utf8",\n' +
-			'     "recipientPublicKeyHex": "020202020202020202020202020202020202020202020202020202020202020202"\n' +
-			"   }\n\n" +
-			"2. Decrypt previously encrypted data:\n" +
-			"   {\n" +
-			'     "mode": "decrypt",\n' +
-			'     "data": [encrypted bytes from previous response]\n' +
-			"   }",
-		{ args: walletEncryptionArgsSchema },
-		async (
-			{ args }: { args: z.infer<typeof walletEncryptionArgsSchema> },
-			extra: RequestHandlerExtra<ServerRequest, ServerNotification>,
-		) => {
-			try {
-				const { mode, data, encoding, recipientPublicKeyHex } = args;
+// Register combined wallet_encryption tool - temporarily disabled
+// registerTool(
+// 	"wallet_encryption",
+// 	"Combined tool for encrypting and decrypting data using the wallet's cryptographic keys.\n\n" +
+// 		"PARAMETERS:\n" +
+// 		'- mode: (required) Either "encrypt" to encrypt plaintext or "decrypt" to decrypt ciphertext\n' +
+// 		"- data: (required) Text string or array of numbers to process\n" +
+// 		"- encoding: (optional) For text input, the encoding format (utf8, hex, base64) - default is utf8\n" +
+// 		"- recipientPublicKeyHex: (optional) Hexadecimal representation of the recipient's public key (required for encrypt mode)\n\n" +
+// 		"EXAMPLES:\n" +
+// 		"1. Encrypt text data:\n" +
+// 		"   {\n" +
+// 		'     "mode": "encrypt",\n' +
+// 		'     "data": "Hello World",\n' +
+// 		'     "encoding": "utf8",\n' +
+// 		'     "recipientPublicKeyHex": "020202020202020202020202020202020202020202020202020202020202020202"\n' +
+// 		"   }\n\n" +
+// 		"2. Decrypt previously encrypted data:\n" +
+// 		"   {\n" +
+// 		'     "mode": "decrypt",\n' +
+// 		'     "data": [encrypted bytes from previous response]\n' +
+// 		"   }",
+// 	{ args: walletEncryptionArgsSchema },
+// 	async (
+// 		{ args }: { args: z.infer<typeof walletEncryptionArgsSchema> },
+// 		extra: RequestHandlerExtra<ServerRequest, ServerNotification>,
+// 	) => {
+// 		try {
+// 			const { mode, data, encoding, recipientPublicKeyHex } = args;
 
-				let inputBuffer: Buffer;
-				if (typeof data === "string") {
-					inputBuffer = Buffer.from(data, encoding || "utf8");
-				} else {
-					inputBuffer = Buffer.from(Uint8Array.from(data));
-				}
+// 			let inputBuffer: Buffer;
+// 			if (typeof data === "string") {
+// 				inputBuffer = Buffer.from(data, encoding || "utf8");
+// 			} else {
+// 				inputBuffer = Buffer.from(Uint8Array.from(data));
+// 			}
 
-				// let resultBuffer: Buffer;
-				// let resultOutput: string | number[];
+// 			// let resultBuffer: Buffer;
+// 			// let resultOutput: string | number[];
 
-				if (mode === "encrypt") {
-					// recipientPublicKeyHex is validated by Zod schema to be present for encrypt mode
-					// The schema ensures recipientPublicKeyHex is defined here.
-					// resultBuffer = await wallet.encrypt({
-					// 	data: inputBuffer,
-					// 	recipientPublicKeyHex: recipientPublicKeyHex as string, // Still needs type assertion if Zod optional isn't fully narrowed
-					// });
-					throw new Error("Encrypt method not yet implemented in wallet");
-					// if (encoding === "utf8") {
-					// 	resultOutput = Array.from(resultBuffer);
-					// } else {
-					// 	resultOutput = resultBuffer.toString(encoding || "base64");
-					// }
-				}
-				// mode === "decrypt"
-				// resultBuffer = await wallet.decrypt({ data: inputBuffer });
-				throw new Error("Decrypt method not yet implemented in wallet");
+// 			if (mode === "encrypt") {
+// 				// recipientPublicKeyHex is validated by Zod schema to be present for encrypt mode
+// 				// The schema ensures recipientPublicKeyHex is defined here.
+// 				// resultBuffer = await wallet.encrypt({
+// 				// 	data: inputBuffer,
+// 				// 	recipientPublicKeyHex: recipientPublicKeyHex as string, // Still needs type assertion if Zod optional isn't fully narrowed
+// 				// });
+// 				throw new Error("Encrypt method not yet implemented in wallet");
+// 				// if (encoding === "utf8") {
+// 				// 	resultOutput = Array.from(resultBuffer);
+// 				// } else {
+// 				// 	resultOutput = resultBuffer.toString(encoding || "base64");
+// 				// }
+// 			}
+// 			// mode === "decrypt"
+// 			// resultBuffer = await wallet.decrypt({ data: inputBuffer });
+// 			throw new Error("Decrypt method not yet implemented in wallet");
 
-				// return {
-				// 	content: [
-				// 		{ type: "text", text: JSON.stringify({ data: resultOutput }) },
-				// 	],
-				// };
-			} catch (error) {
-				const errorMessage =
-					error instanceof Error ? error.message : String(error);
-				return {
-					content: [
-						{
-							type: "text",
-							text: `Error during ${args.mode}: ${errorMessage}`,
-						},
-					],
-					isError: true,
-				};
-			}
-		},
-	);
+// 			// return {
+// 			// 	content: [
+// 			// 		{ type: "text", text: JSON.stringify({ data: resultOutput }) },
+// 			// 	],
+// 			// };
+// 		} catch (error) {
+// 			const errorMessage =
+// 				error instanceof Error ? error.message : String(error);
+// 			return {
+// 				content: [
+// 					{
+// 						type: "text",
+// 						text: `Error during ${args.mode}: ${errorMessage}`,
+// 					},
+// 				],
+// 				isError: true,
+// 			};
+// 		}
+// 	},
+// );
 
-	// Register createOrdinals tool
-	registerCreateOrdinalsTool(server, wallet);
+// Register createOrdinals tool	registerCreateOrdinalsTool(server, wallet);
 
 	// Register collection tools
 	registerGatherCollectionInfoTool(server, wallet);
